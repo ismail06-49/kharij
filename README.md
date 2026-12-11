@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KHARIJ storefront
+
+Independent Moroccan streetwear storefront built with Next.js.
 
 ## Getting Started
 
@@ -18,7 +20,15 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## SEO deployment setting
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical public origin before deploying, for example:
+
+```text
+NEXT_PUBLIC_SITE_URL=https://your-store-domain.example
+```
+
+Vercel's production URL is used automatically when this variable is not set. A public origin is required for production canonical links, social sharing URLs, and sitemap entries; no production domain is assumed by the application.
 
 ## Learn More
 

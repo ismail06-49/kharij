@@ -1,69 +1,122 @@
 import Image from "next/image";
+import Link from "next/link";
+import { RevealArticle, RevealSection } from "./components/animations";
+import { AddToCartButton, CartButton } from "./components/cart";
+import { Hero } from "./components/hero";
+import { categories, products } from "./data/catalog";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <header className="header">
+        <a className="brand" href="#" aria-label="KHARIJ home">
+          <Image
+            src="/KHARIJ_Logo_Web_Dark.svg"
+            alt="KHARIJ"
+            width={420}
+            height={236}
+            preload
+          />
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#shop">SHOP</a>
+          <a href="#story">MANIFESTO</a>
+          <a href="#category">COLLECTIONS</a>
+        </nav>
+        <div className="header-actions">
+          <CartButton />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <Hero />
+
+      <div className="ticker" aria-label="Store benefits">
+        <span>NEW DROP EVERY MONTH</span><i />
+        <span>MEMORY UNISEX</span><i />
+        <span>PROUDLY MADE IN MOROCCO</span><i />
+        <span>WORLDWIDE SHIPPING</span><i />
+      </div>
+
+      <RevealSection className="products-section" id="products">
+        <div className="section-heading">
+          <div><p>NEW ARRIVALS</p><h2>DROP 001</h2></div>
+          <a href="#category">VIEW ALL COLLECTIONS →</a>
         </div>
-      </main>
-    </div>
+        <div className="product-grid" role="region" aria-roledescription="carousel" aria-label="Featured products" tabIndex={0}>
+          {products.map((product, index) => (
+            <RevealArticle
+              className="product-card"
+              delay={(index % 4) * 0.07}
+              key={product.id}
+            >
+              <div className="product-image">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 760px) 85vw, 32vw"
+                />
+                <AddToCartButton product={product} />
+              </div>
+              <div className="product-meta">
+                <div><h3>{product.name}</h3><p>UNISEX / BLACK</p></div>
+                <strong>{product.price} MAD</strong>
+              </div>
+            </RevealArticle>
+          ))}
+        </div>
+      </RevealSection>
+
+      <RevealSection className="manifesto" id="story">
+        <p className="manifesto-index">MANIFESTO / 001</p>
+        <div>
+          <h2><span lang="ar">لم نُخلق لنكون نسخًا</span><span lang="en">WE ARE NOT MADE TO FIT IN.</span></h2>
+          <p>Independent design by youth, made with purpose. Cut clean, worn loud.<br />Each piece is a statement against sameness.</p>
+        </div>
+      </RevealSection>
+
+      <RevealSection className="categories" id="category">
+        <div className="categories-heading"><p>DISCOVER THE RANGE</p><h2>SHOP BY CATEGORY</h2></div>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <Link
+              href={`/categories/${category.slug}`}
+              className="category-card"
+              key={category.slug}
+            >
+              <Image
+                src={category.image}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 45vw, 22vw"
+              />
+              <span>{category.name} <b>{category.count}</b></span>
+            </Link>
+          ))}
+        </div>
+      </RevealSection>
+
+      <RevealSection className="newsletter">
+        <div>
+          <p>KEEP YOUR HEAD OUTSIDE THE ORDINARY.</p>
+          <h2>OUTSIDE THE<br />ORDINARY.</h2>
+          <a href="#shop">SHOP BY CATEGORY</a>
+        </div>
+        <form action="#">
+          <label htmlFor="email">GET DROP NOTIFICATIONS</label>
+          <div><input id="email" type="email" placeholder="EMAIL ADDRESS" /><button type="submit" aria-label="Subscribe">→</button></div>
+        </form>
+      </RevealSection>
+
+      <footer>
+        <a className="footer-brand" href="#"><span lang="ar">خارج</span><span lang="en">KHARIJ</span></a>
+        <div className="footer-links">
+          <div><p>SHOP</p><a href="#products">T-Shirts</a><a href="#products">Hoodies</a><a href="#products">Sweatshirts</a></div>
+          <div><p>INFO</p><a href="#story">About us</a><a href="#">Shipping</a><a href="#">Contact</a></div>
+          <div><p>SOCIAL</p><a href="#">Instagram</a><a href="#">TikTok</a></div>
+        </div>
+        <p className="copyright">© 2026 KHARIJ. ALL RIGHTS RESERVED.</p>
+      </footer>
+    </main>
   );
 }
